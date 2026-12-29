@@ -12,6 +12,9 @@ services:
       PUID: "${PUID:-1000}"
       PGID: "${PGID:-1000}"
       MUSIC_DIR: /music
+      # Login for the web UI and API. Leave the password empty to disable.
+      AUTH_USERNAME: "${AUTH_USERNAME:-admin}"
+      AUTH_PASSWORD: "${AUTH_PASSWORD:-}"
       # Audio output: mp3 is the most compatible for Navidrome. Options: mp3, m4a, opus, flac
       AUDIO_FORMAT: "${AUDIO_FORMAT:-mp3}"
       # 0 = best quality VBR for mp3

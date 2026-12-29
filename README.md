@@ -123,6 +123,8 @@ All settings live in `.env` (see `.env.example`):
 | Variable        | Default              | Description                                            |
 |-----------------|----------------------|--------------------------------------------------------|
 | `WEB_PORT`      | `8080`               | Host port for the web UI                               |
+| `AUTH_USERNAME` | `admin`              | Login name, used when `AUTH_PASSWORD` is set           |
+| `AUTH_PASSWORD` | *(empty)*            | Requires a login for the UI and API; empty disables it |
 | `MUSIC_LIBRARY` | `/DATA/Media/Music`  | Host path to your Navidrome library                    |
 | `PUID` / `PGID` | `1000` / `1000`      | Owner of downloaded files (match your music share)     |
 | `AUDIO_FORMAT`  | `mp3`                | `mp3`, `m4a`, `opus`, or `flac`                        |

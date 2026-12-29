@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { mkdir } from "node:fs/promises";
 import { searchYouTube, ytDlpVersion } from "./ytdlp.js";
 import { Jobs } from "./jobs.js";
+import { basicAuth } from "./auth.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -11,7 +12,12 @@ const PORT = process.env.PORT || 8080;
 const MUSIC_DIR = process.env.MUSIC_DIR || "/music";
 const SEARCH_LIMIT = parseInt(process.env.SEARCH_LIMIT || "8", 10);
 
+const AUTH_USERNAME = process.env.AUTH_USERNAME || "admin";
+const AUTH_PASSWORD = process.env.AUTH_PASSWORD || "";
+
 const app = express();
+// Must come first so it covers the frontend and every API route.
+app.use(basicAuth({ username: AUTH_USERNAME, password: AUTH_PASSWORD }));
 app.use(express.json());
 
 // Serve static frontend
@@ -70,4 +76,9 @@ app.get("/api/jobs", (_req, res) => {
 app.listen(PORT, () => {
   console.log(`Song downloader listening on http://0.0.0.0:${PORT}`);
   console.log(`Downloading into: ${MUSIC_DIR}`);
+  console.log(
+    AUTH_PASSWORD
+      ? "Authentication: enabled"
+      : "Authentication: DISABLED (set AUTH_PASSWORD to require a login)"
+  );
 });

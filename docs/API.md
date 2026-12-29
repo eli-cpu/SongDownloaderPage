@@ -5,8 +5,12 @@ library. Any application that can make HTTP requests can drive it.
 
 - **Base URL:** `http://<host>:8080` (host port is set by `WEB_PORT`, default `8080`)
 - **Content type:** JSON (`application/json`) for request/response bodies
-- **Auth:** none — the API is unauthenticated. Only expose it on a trusted
-  network, or put a reverse proxy with auth in front of it.
+- **Auth:** HTTP Basic, enabled when `AUTH_PASSWORD` is set (username from
+  `AUTH_USERNAME`, default `admin`). Requests without valid credentials get
+  `401`. `/api/health` is also open to loopback requests for the container
+  healthcheck. Without a password the API is open. Basic auth over plain HTTP
+  is not encrypted, so use HTTPS or a VPN outside a trusted network.
+  Example: `curl -u admin:yourpassword http://<host>:8080/api/jobs`
 - **Concurrency:** downloads run through a single global FIFO queue — one job
   at a time. Submitting multiple jobs queues them; they do not run in parallel.
 - **Persistence:** job state is held **in memory**. It is lost on container
